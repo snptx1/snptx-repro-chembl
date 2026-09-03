@@ -11,7 +11,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from src.adapters.base import GraphAdapter
@@ -71,11 +70,7 @@ class ChemblAdapter(GraphAdapter):
         # Target: active if value < threshold (lower IC50 = more potent)
         bio["active"] = (bio["value_numeric"] < threshold).astype(int)
 
-        # Log-transform value_numeric for better scale separation
-        bio["log_value"] = np.log1p(bio["value_numeric"].clip(lower=0))
-
-        # Normalized value relative to threshold (informative for boundary cases)
-        bio["value_ratio"] = bio["value_numeric"] / threshold
-
-        features = ["log_value", "value_ratio", "smiles_length", "is_ic50", "is_ec50", "is_ki"]
+        # Structure/context-only features. log_value and value_ratio are dropped:
+        # both are monotone transforms of value_numeric, which defines the label.
+        features = ["smiles_length", "is_ic50", "is_ec50", "is_ki"]
         return bio[features + ["active"]].reset_index(drop=True)

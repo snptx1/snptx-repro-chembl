@@ -1,9 +1,12 @@
 """snptx-repro-chembl — minimal end-to-end orchestrator.
 
-Reproduces the headline ChEMBL bioactivity GCN result reported in the
-snptx-academic site (https://snptx1.github.io/snptx-academic/):
+Deterministic CPU smoke test for the ChEMBL bioactivity GCN in snptx-core. This
+is a determinism-and-plumbing artifact, not a competitive benchmark. After
+removing two leaky features (log_value, value_ratio, both monotone transforms of
+the label-defining value_numeric) it is a modest structure/context-only
+bioactivity baseline:
 
-    accuracy = 0.9850586979722519
+    accuracy = 0.6755602988260405
     n_train  = 3748
     n_test   = 937
     seed     = 42
@@ -119,7 +122,7 @@ def main() -> dict:
 
     metrics = eval_result if isinstance(eval_result, dict) else {}
     summary = {
-        "modality": "drug_discovery",
+        "modality": "bioactivity",
         "dataset": "chembl_bioactivity",
         "model": "gcn",
         "n_train": int(len(X_train)),
@@ -128,13 +131,13 @@ def main() -> dict:
         "metrics": metrics,
         "seed": SEED,
         "epochs": EPOCHS,
-        "expected_accuracy": 0.9850586979722519,
+        "expected_accuracy": 0.6755602988260405,
     }
-    summary_path = METRICS / "drug_discovery_result.json"
+    summary_path = METRICS / "chembl_smoke_result.json"
     summary_path.write_text(json.dumps(summary, indent=2))
 
     acc = metrics.get("accuracy")
-    expected = 0.9850586979722519
+    expected = 0.6755602988260405
     bit_equal = isinstance(acc, float) and acc == expected
     close = isinstance(acc, float) and abs(acc - expected) < 1e-9
 
