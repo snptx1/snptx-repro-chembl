@@ -1,6 +1,14 @@
 # snptx-repro-chembl
 
-Public reproducibility artifact for the **ChEMBL bioactivity GCN** result reported on the [SNPTX academic site](https://snptx1.github.io/snptx-academic/).
+Public reproducibility artifact for the **ChEMBL bioactivity GCN** result, one of the two [corrections on the record](https://snptx1.github.io/snptx-academic/pages/research.html#corrections) at the SNPTX academic site.
+
+<img src="docs/readme/leak-restatement.png" width="520" alt="Bar chart. First reported accuracy 0.985 in April 2026. Corrected accuracy 0.676 in September 2026, below the majority-class baseline of 0.725.">
+
+An early headline accuracy of 98.5 percent rested on two features that were transforms of the label. Corrected, it fell to 67.6 percent, below a 72.5 percent majority baseline.
+
+[Research](https://snptx1.github.io/snptx-academic/pages/research.html) ·
+[Corrections](https://snptx1.github.io/snptx-academic/pages/research.html#corrections) ·
+[System](https://snptx1.github.io/snptx-academic/pages/system.html)
 
 This is a carve-out of the private `snptx-core` codebase containing only the files needed to reproduce a single headline number. Fusion, NLP/vision modalities, autonomy, deployment infrastructure, and clinical data adapters live in the private repo.
 
@@ -74,7 +82,7 @@ ChEMBL is distributed by the European Bioinformatics Institute under [CC-BY-SA 3
 
 If you use this code, please cite the SNPTX academic page:
 
-> SNPTX. *An Experimentation Layer for Multi-Modal Biomedical Machine Learning.* https://snptx1.github.io/snptx-academic/
+> SNPTX. *An autonomous engine for biomedical discovery.* https://snptx1.github.io/snptx-academic/
 
 ## License
 
